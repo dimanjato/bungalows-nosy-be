@@ -1,8 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows\Controllers;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Controllers\RemiseController;
@@ -24,7 +27,7 @@ final class ReservationController
     {
         $db = Base::ouvrir();
         $this->bungalows = new BungalowModel($db);
-        $this->reservations = new ReservationModel($db);
+        $this->reservations = new ReservationModel();
         $this->fermetures = new FermetureModel($db);
     }
 
@@ -148,23 +151,84 @@ final class ReservationController
 
         // 7. Insérer la réservation via le modèle
         $modele = new ReservationModel();
-        $ok = $modele->reserver(
-            $idBungalow,
-            $arrivee,
-            $depart,
-            $adultes,
-            $enfants,
-            $email,
-            $nomClient,
-            $net,
-            $taxe,
-            $acompte,
-            $pourcentage
-        );
+        $ok = $modele->reserver($idBungalow, $arrivee, $depart, $adultes, $enfants, $email, $nomClient, $net, $taxe, $acompte, $pourcentage);
 
         Flight::json([
             'ok'        => $ok,
             'message'   => $ok ? 'Réservation confirmée' : 'Échec de la réservation',
+        ]);
+    }
+
+    public function devis(): void
+    {
+        $saisie = $this->demande();
+        $bungalow = $this->bungalows->parId($saisie['id_bungalow']);
+
+        if ($bungalow === null) {
+            $this->page([
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => ['Bungalow introuvable.'],
+                ],
+            ]);
+            return;
+        }
+
+        $tz = new DateTimeZone(date_default_timezone_get() ?: 'Indian/Antananarivo');
+        $jourSimule = trim((string) (Flight::request()->data->jour ?? ''));
+        $jourStr = $jourSimule !== '' ? $jourSimule : (string) jourDuFormulaire();
+        $aujourdHui = DateTimeImmutable::createFromFormat('!Y-m-d', $jourStr, $tz) ?: null;
+
+        $erreurs = $this->reservations->validerDemande(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['adultes'],
+            $saisie['enfants'],
+            (int) $bungalow['capacite'],
+            $aujourdHui
+        );
+
+        if ($erreurs !== []) {
+            $this->page([
+                'jour' => $jourStr,
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => $erreurs,
+                ],
+            ]);
+            return;
+        }
+
+        $tarif = $this->reservations->calculerTarificationBase(
+            (int) $bungalow['prix_base'],
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $tz
+        );
+
+        if ($tarif['erreurs'] !== []) {
+            $this->page([
+                'jour' => $jourStr,
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => $tarif['erreurs'],
+                ],
+            ]);
+            return;
+        }
+
+        $this->page([
+            'jour' => $jourStr,
+            'saisie' => $saisie,
+            'resultat' => [
+                'lignes' => [
+                    ['Bungalow', $bungalow['nom']],
+                    ['Nombre de nuits', (string) $tarif['nuits']],
+                    ['Sous-total (avant remises)', number_format($tarif['sous_total'], 0, ',', ' ') . ' Ar'],
+                ],
+                'detail' => $tarif['detail'],
+                'reservable' => false,
+            ],
         ]);
     }
 }

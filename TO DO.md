@@ -24,12 +24,12 @@
 
 ### 1.2 Validation de la demande — Personne A
 
-- [ ] **R1 — Validation des dates :** vérifier le format `AAAA-MM-JJ` et l'existence réelle des dates.
-- [ ] **R1 — Date d'arrivée :** refuser les arrivées dans le passé.
-- [ ] **R1 — Date de départ :** vérifier que le départ est après l'arrivée.
-- [ ] **R3 — Capacité :** calculer les places occupées par les adultes et les enfants.
-- [ ] **R4 — Durée maximale :** limiter le séjour à 30 nuits.
-- [ ] **R4 — Adultes :** exiger au moins un adulte.
+- [x] **R1 — Validation des dates :** vérifier le format `AAAA-MM-JJ` et l'existence réelle des dates.
+- [x] **R1 — Date d'arrivée :** refuser les arrivées dans le passé.
+- [x] **R1 — Date de départ :** vérifier que le départ est après l'arrivée.
+- [x] **R3 — Capacité :** calculer les places occupées par les adultes et les enfants.
+- [x] **R4 — Durée maximale :** limiter le séjour à 30 nuits.
+- [x] **R4 — Adultes :** exiger au moins un adulte.
 
 ### 1.3 Disponibilité — Personne B
 
@@ -54,14 +54,14 @@
 
 ### 2.1 Tarification de base — Personne A
 
-- [ ] **R5 — Saisons :** identifier les saisons basse, moyenne et haute pour chaque nuit.
-- [ ] **R6 — Week-end :** appliquer une majoration de 20 % les vendredis et samedis.
-- [ ] **R6 — Prix :** calculer le prix de chaque nuit selon les coefficients saisonnier et week-end.
-- [ ] **Arrondis :** effectuer les calculs en nombres entiers, sans `float`.
-- [ ] **R7 — Noël/Nouvel An :** imposer 5 nuits minimum.
-- [ ] **R7 — Haute saison :** imposer 3 nuits minimum.
-- [ ] **R7 — Autres périodes :** imposer 1 nuit minimum.
-- [ ] Générer le détail du prix nuit par nuit.
+- [x] **R5 — Saisons :** identifier les saisons basse, moyenne et haute pour chaque nuit.
+- [x] **R6 — Week-end :** appliquer une majoration de 20 % les vendredis et samedis.
+- [x] **R6 — Prix :** calculer le prix de chaque nuit selon les coefficients saisonnier et week-end.
+- [x] **Arrondis :** effectuer les calculs en nombres entiers, sans `float`.
+- [x] **R7 — Noël/Nouvel An :** imposer 5 nuits minimum.
+- [x] **R7 — Haute saison :** imposer 3 nuits minimum.
+- [x] **R7 — Autres périodes :** imposer 1 nuit minimum.
+- [x] Générer le détail du prix nuit par nuit.
 
 ### 2.2 Remises et calcul final — Personne B
 
