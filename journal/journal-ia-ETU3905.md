@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RASOA Miora
 **Numéro étudiant :** ETU2
-**Binôme avec :** RAKOTO Andrianina (ETU1)
+**Binôme avec :** MANJATONIELA Finaritra Daniellah (ETU003896)
 
 ## Journal
 
