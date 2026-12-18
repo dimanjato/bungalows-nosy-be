@@ -20,7 +20,7 @@
 
 - [ ] Compléter le tableau des chevauchements de périodes.
 - [ ] Répondre à la question 1 dans `NOTES.md`.
-- [ ] Définir les classes métier à créer dans `src/`.
+- [x] Définir les classes métier à créer dans `src/`.
 
 ### 1.2 Validation de la demande — Personne A
 
@@ -33,10 +33,10 @@
 
 ### 1.3 Disponibilité — Personne B
 
-- [ ] **R2 — Chevauchement :** détecter les séjours partageant au moins une nuit.
+- [x] **R2 — Chevauchement :** détecter les séjours partageant au moins une nuit.
 - [ ] **R2 — Requête SQL :** vérifier les conflits avec une seule requête SQL et des paramètres liés.
-- [ ] **R2 — Statut :** prendre uniquement les réservations `CONFIRMEE`.
-- [ ] **R2 — Fermetures :** considérer les périodes de fermeture comme des réservations.
+- [x] **R2 — Statut :** prendre uniquement les réservations `CONFIRMEE`.
+- [x] **R2 — Fermetures :** considérer les périodes de fermeture comme des réservations.
 - [ ] **Disponibilité :** permettre d'ignorer une réservation précise.
 
 ### 1.4 Intégration et tests
@@ -65,20 +65,25 @@
 
 ### 2.2 Remises et calcul final — Personne B
 
-- [ ] **R8 — Remise longue durée :** 10 % dès 7 nuits et 15 % dès 14 nuits.
-- [ ] **R9 — Historique client :** compter les séjours terminés à partir du courriel.
-- [ ] **R9 — Identification :** ignorer les majuscules et les espaces autour du courriel.
-- [ ] **R9 — Fidélité :** appliquer 5 % dès 2 séjours terminés et 8 % dès 5 séjours.
-- [ ] **R9 — Haute saison :** désactiver la remise fidélité si une nuit est de haute saison.
-- [ ] **R10 — Remises :** ne pas cumuler les remises et retenir la plus avantageuse.
-- [ ] **R10 — Égalité :** privilégier la remise longue durée.
-- [ ] **R11 — Taxe :** calculer 2 000 Ar par adulte et par nuit sur les 7 premières nuits.
-- [ ] **R12 — Acompte :** calculer 30 % du net, arrondi au millier supérieur.
-- [ ] **R12 — Arrivée proche :** exiger le net entier si l'arrivée est dans moins de 7 jours.
+- [x] **R8 — Remise longue durée :** 10 % dès 7 nuits et 15 % dès 14 nuits.
+- [x] **R9 — Historique client :** compter les séjours terminés à partir du courriel.
+- [x] **R9 — Identification :** ignorer les majuscules et les espaces autour du courriel.
+- [x] **R9 — Fidélité :** appliquer 5 % dès 2 séjours terminés et 8 % dès 5 séjours.
+- [x] **R9 — Haute saison :** désactiver la remise fidélité si une nuit est de haute saison.
+- [x] **R10 — Remises :** ne pas cumuler les remises et retenir la plus avantageuse.
+- [x] **R10 — Égalité :** privilégier la remise longue durée.
+- [x] Créer les tables `tarif`, `remise`, `statut` et les tables de liaison avec migration SQLite (B).
+- [x] Créer les tables `saison` et `taxe` avec migration SQLite (B).
+- [x] Créer les models et controllers correspondant aux tables de la base (B).
+- [x] **R11 — Taxe :** calculer 2 000 Ar par adulte et par nuit sur les 7 premières nuits.
+- [x] Prendre le montant de taxe le plus récent avant la date d'arrivée (B).
+- [x] **R12 — Acompte :** calculer 30 % du net, arrondi au millier supérieur.
+- [x] **R12 — Arrivée proche :** exiger le net entier si l'arrivée est dans moins de 7 jours.
 
 ### 2.3 Intégration et tests
 
-- [ ] Définir ensemble les noms et paramètres des méthodes.
+- [x] Définir ensemble les noms et paramètres des méthodes.
+- [x] Renommer les fonctions avec des noms explicites `get...` et `verifier...` (B).
 - [ ] Intégrer les calculs dans `POST /devis`.
 - [ ] Afficher le nombre de nuits.
 - [ ] Afficher le détail des prix par nuit.

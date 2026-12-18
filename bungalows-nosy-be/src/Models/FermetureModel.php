@@ -11,14 +11,14 @@ final class FermetureModel
     {
     }
 
-    public function toutes(): array
+    public function getFermetures(): array
     {
         return $this->db
             ->query('SELECT * FROM fermeture ORDER BY debut, id')
             ->fetchAll();
     }
 
-    public function pourBungalow(int $idBungalow): array
+    public function getFermeturesParBungalow(int $idBungalow): array
     {
         $requete = $this->db->prepare(
             'SELECT * FROM fermeture WHERE id_bungalow = :id_bungalow ORDER BY debut, id'

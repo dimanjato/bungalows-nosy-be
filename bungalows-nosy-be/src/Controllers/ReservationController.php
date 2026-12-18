@@ -7,6 +7,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Bungalows\Base;
 use Bungalows\Models\BungalowModel;
+use Bungalows\Models\FermetureModel;
 use Bungalows\Models\ReservationModel;
 use Flight;
 use function Bungalows\jourDuFormulaire;
@@ -15,12 +16,14 @@ final class ReservationController
 {
     private BungalowModel $bungalows;
     private ReservationModel $reservations;
+    private FermetureModel $fermetures;
 
     public function __construct()
     {
         $db = Base::ouvrir();
         $this->bungalows = new BungalowModel($db);
         $this->reservations = new ReservationModel($db);
+        $this->fermetures = new FermetureModel($db);
     }
 
     /**
@@ -29,8 +32,8 @@ final class ReservationController
     public function page(array $extra = []): void
     {
         Flight::render('accueil', $extra + [
-            'bungalows' => $this->bungalows->tous(),
-            'reservations' => $this->reservations->toutesAvecBungalow(),
+            'bungalows' => $this->bungalows->getBungalows(),
+            'reservations' => $this->reservations->getReservationsAvecBungalow(),
             'jour' => jourDuFormulaire(),
             'saisie' => [],
             'resultat' => null,
@@ -52,6 +55,51 @@ final class ReservationController
             'adultes' => (int) $d->adultes,
             'enfants' => (int) $d->enfants,
         ];
+    }
+
+    private function estChevauchement(string $arrivee1, string $depart1, string $arriveeExistant2, string $departExistant2): bool
+    {
+        return $arrivee1 < $departExistant2 && $depart1 > $arriveeExistant2;
+    }
+
+    private function verifierChevauchementFermeture(int $idBungalow, string $arrivee, string $depart): bool
+    {
+        foreach ($this->fermetures->getFermeturesParBungalow($idBungalow) as $fermeture) {
+            if ($this->estChevauchement($arrivee, $depart, $fermeture['debut'], $fermeture['fin'])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function verifierDisponibiliteReservation(int $idBungalow, string $arrivee, string $depart): bool
+    {
+        foreach ($this->reservations->getReservationsConfirmeesParBungalow($idBungalow) as $reservation) {
+            if ($this->estChevauchement($arrivee, $depart, $reservation['arrivee'], $reservation['depart'])) {
+                return true;
+            }
+        }
+
+        if ($this->verifierChevauchementFermeture($idBungalow, $arrivee, $depart)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function getNombreSejoursTermines(string $email, string $jour): int
+    {
+        $emailNormalise = strtolower(trim($email));
+        $nombre = 0;
+
+        foreach ($this->reservations->getReservationsConfirmeesParEmail($emailNormalise) as $reservation) {
+            if ((string) $reservation['depart'] <= $jour) {
+                $nombre++;
+            }
+        }
+
+        return $nombre;
     }
    public function devis(): void
     {

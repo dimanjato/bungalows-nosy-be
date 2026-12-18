@@ -17,7 +17,7 @@ final class ReservationModel
     {
     }
 
-    public function toutesAvecBungalow(): array
+    public function getReservationsAvecBungalow(): array
     {
         return $this->db
             ->query(
@@ -28,6 +28,30 @@ final class ReservationModel
             )
             ->fetchAll();
     }
+
+    public function getReservationsConfirmeesParBungalow(int $idBungalow): array
+    {
+        $requete = $this->db->prepare(
+            "SELECT * FROM reservation WHERE id_bungalow = :id_bungalow AND statut = 'CONFIRMEE' ORDER BY arrivee ASC"
+        );
+        $requete->execute(['id_bungalow' => $idBungalow]);
+
+        return $requete->fetchAll();
+    }
+
+    public function getReservationsConfirmeesParEmail(string $email): array
+    {
+        $requete = $this->db->prepare(
+            "SELECT * FROM reservation
+             WHERE LOWER(TRIM(email)) = :email AND statut = 'CONFIRMEE'
+             ORDER BY depart DESC, id DESC"
+        );
+        $requete->execute(['email' => $email]);
+
+        return $requete->fetchAll();
+    }
+}
+
     /**
      * Valide les règles R1 (dates), R3 (capacité) et R4 (adultes et durée max 30 nuits).
      * Retourne un tableau de messages d'erreur (vide si tout est valide).
