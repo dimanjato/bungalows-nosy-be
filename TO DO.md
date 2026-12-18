@@ -85,16 +85,16 @@
 - [x] Définir ensemble les noms et paramètres des méthodes.
 - [x] Renommer les fonctions avec des noms explicites `get...` et `verifier...` (B).
 - [ ] Intégrer les calculs dans `POST /devis`.
-- [ ] Afficher le nombre de nuits.
-- [ ] Afficher le détail des prix par nuit.
-- [ ] Afficher le sous-total.
-- [ ] Afficher la remise et son pourcentage.
-- [ ] Afficher le net.
-- [ ] Afficher la taxe de séjour.
-- [ ] Afficher le total.
-- [ ] Afficher l'acompte.
+- [x] Afficher le nombre de nuits.
+- [x] Afficher le détail des prix par nuit.
+- [x] Afficher le sous-total.
+- [x] Afficher la remise et son pourcentage.
+- [x] Afficher le net.
+- [x] Afficher la taxe de séjour.
+- [x] Afficher le total.
+- [x] Afficher l'acompte.
 - [ ] Tester les exemples A à H du sujet.
-- [ ] Répondre aux questions 3 et 4 dans `NOTES.md`.
+- [x] Répondre aux questions 3 et 4 dans `NOTES.md`.
 - [ ] Effectuer une relecture croisée du code.
 
 ---
@@ -117,15 +117,15 @@
 
 ### 3.2 Réservation sécurisée — Personne B
 
-- [ ] Créer la route `POST /reserver`.
+- [x] Créer la route `POST /reserver`.
 - [ ] Refaire tous les contrôles du niveau 1.
 - [ ] Recalculer le devis du niveau 2.
-- [ ] Démarrer une transaction avec `BEGIN IMMEDIATE`.
-- [ ] Vérifier la disponibilité pendant la transaction.
-- [ ] Insérer la réservation si elle est disponible.
-- [ ] Enregistrer le net, la taxe et l'acompte versé.
-- [ ] Terminer la transaction avec `COMMIT` en cas de succès.
-- [ ] Effectuer `ROLLBACK` en cas d'erreur ou d'exception.
+- [x] Démarrer une transaction avec `BEGIN IMMEDIATE`.
+- [x] Vérifier la disponibilité pendant la transaction.
+- [x] Insérer la réservation si elle est disponible.
+- [x] Enregistrer le net, la taxe et l'acompte versé.
+- [x] Terminer la transaction avec `COMMIT` en cas de succès.
+- [x] Effectuer `ROLLBACK` en cas d'erreur ou d'exception.
 
 ### 3.3 Preuve de concurrence — Personne B
 

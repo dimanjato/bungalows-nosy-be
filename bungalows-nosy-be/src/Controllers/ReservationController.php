@@ -217,17 +217,50 @@ final class ReservationController
             return;
         }
 
+        if ($this->verifierDisponibiliteReservation($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+            $this->page([
+                'jour' => $jourStr,
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => ['Le bungalow est indisponible pour ces dates.'],
+                ],
+            ]);
+            return;
+        }
+
+        $sejoursTermines = $this->getNombreSejoursTermines($saisie['email'], $jourStr);
+        $remiseCtrl = new RemiseController();
+        $remise = $remiseCtrl->getRemise($saisie['arrivee'], $saisie['depart'], $sejoursTermines, $tarif['a_haute_saison']);
+        $net = $remiseCtrl->applyRemise($tarif['sous_total'], $remise);
+
+        $taxeCtrl = new TaxeController();
+        $taxe = $taxeCtrl->getTaxeSejour($saisie['adultes'], $saisie['arrivee'], $saisie['depart']);
+
+        $acompteCtrl = new AcompteController();
+        $acompte = $acompteCtrl->getAcompte($net, $saisie['arrivee'], $jourStr);
+
+        $total = $net + $taxe;
+        $montantRemise = $tarif['sous_total'] - $net;
+        $libelleRemise = $remise === null
+            ? 'Aucune'
+            : sprintf('%s (%d %%) : -%s', $remise['libelle'], (int) $remise['pourcentage'], number_format($montantRemise, 0, ',', ' ') . ' Ar');
+
         $this->page([
             'jour' => $jourStr,
             'saisie' => $saisie,
             'resultat' => [
                 'lignes' => [
                     ['Bungalow', $bungalow['nom']],
-                    ['Nombre de nuits', (string) $tarif['nuits']],
-                    ['Sous-total (avant remises)', number_format($tarif['sous_total'], 0, ',', ' ') . ' Ar'],
+                    ['Nombre de nuits', $tarif['nuits']],
+                    ['Sous-total (avant remises)', $tarif['sous_total']],
+                    ['Remise', $libelleRemise],
+                    ['Net (après remise)', $net],
+                    ['Taxe de séjour', $taxe],
+                    ['Total (net + taxe)', $total],
+                    ['Acompte à verser', $acompte],
                 ],
                 'detail' => $tarif['detail'],
-                'reservable' => false,
+                'reservable' => true,
             ],
         ]);
     }
