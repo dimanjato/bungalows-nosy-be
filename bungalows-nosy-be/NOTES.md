@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et RATSIMA Andriamalala Tsilavo (B)
+**Binôme :** MANJATONIELA Finaritra Daniellah (A) et RATSIMA Andriamalala Tsilavo (B)
 **Groupe / classe :** Groupe B - S5
 
 ## Répartition du travail
