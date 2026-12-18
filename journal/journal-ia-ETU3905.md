@@ -22,6 +22,7 @@
 | 12  | 14h04 | OpenCode / big-pickle | Créer les tables `saison` et `taxe` et prendre le montant de taxe le plus récent. | Modifiée | Création de `SaisonModel`, `TaxeModel` et de `migration-saison-taxe.sql` ; les controllers utilisent désormais la base au lieu des constantes. | Migration validée avec Node/sqlite : 7 saisons, 2 taxes, taxe 2 000 Ar retenue pour une arrivée en 2027, saison `HAUTE` le 17/07/2027. | non commité |
 | 13  | 14h36 | OpenCode / big-pickle | Compter les séjours terminés à partir du courriel. | Gardée | Ajout de `ReservationModel::getReservationsConfirmeesParEmail()` et `ReservationController::getNombreSejoursTermines()` avec normalisation `strtolower(trim())`. | Vérification via Node/sqlite : le courriel est insensible à la casse et aux espaces ; une réservation annulée ou future n'est pas comptée. | non commité |
 | 14  | 14h36 | OpenCode / big-pickle | Brancher l'historique client sur le calcul de la remise. | Modifiée | `RemiseController::getRemiseParEmail()` calcule le nombre de séjours terminés avant d'appeler `getRemise()`. | Le nombre est obtenu à partir de `jourDuFormulaire()`, puis la remise fidélité suit les seuils de 2 et 5 séjours. | non commité |
+| 15  | 14h49 | OpenCode / big-pickle | Calculer l'acompte à 30 % du net avec arrivée proche. | Modifiée | Création de `AcompteController` avec arrondi entier au millier supérieur et retour du net complet si l'arrivée est à moins de 7 jours. | Vérification sur les exemples A, B, D, F et G du sujet ; l'acompte est plafonné au net. | non commité |
 
 ## Bilan personnel
 
@@ -38,6 +39,7 @@
 11. J'ai isolé le calcul de la taxe dans un contrôleur distinct afin de garder le calcul du net indépendant.
 12. J'ai déplacé les bornes de saison et les montants de taxe dans la base pour pouvoir les faire évoluer sans modifier le code.
 13. J'ai normalisé le courriel côté controller et laissé le model ne faire que la sélection SQL des réservations confirmées.
+14. J'ai isolé l'acompte dans un contrôleur dédié pour garder l'arrondi et la règle d'arrivée proche au même endroit.
 
 ## Déclaration
 

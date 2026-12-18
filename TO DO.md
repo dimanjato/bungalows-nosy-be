@@ -77,8 +77,8 @@
 - [x] Créer les models et controllers correspondant aux tables de la base (B).
 - [x] **R11 — Taxe :** calculer 2 000 Ar par adulte et par nuit sur les 7 premières nuits.
 - [x] Prendre le montant de taxe le plus récent avant la date d'arrivée (B).
-- [ ] **R12 — Acompte :** calculer 30 % du net, arrondi au millier supérieur.
-- [ ] **R12 — Arrivée proche :** exiger le net entier si l'arrivée est dans moins de 7 jours.
+- [x] **R12 — Acompte :** calculer 30 % du net, arrondi au millier supérieur.
+- [x] **R12 — Arrivée proche :** exiger le net entier si l'arrivée est dans moins de 7 jours.
 
 ### 2.3 Intégration et tests
 

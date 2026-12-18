@@ -24,6 +24,8 @@
 | 14 | 18/12 14h04 | 2 | Remplacement des bornes et du montant codés en dur par les données des tables `saison` et `taxe` | non commité | 17 juillet 2027 : saison `HAUTE` ; 13 juillet 2027 : taxe 2 000 Ar au lieu de 1 800 Ar | Relecture SQL : requêtes paramétrées dans les models, décision métier dans les controllers |
 | 15 | 18/12 14h36 | 2 | Comptage des séjours terminés à partir du courriel (R9) | non commité | `Jean@gmail.com`, `  JEAN@GMAIL.COM  ` et `jean@gmail.com` donnent le même nombre de séjours terminés | Seules les réservations `CONFIRMEE` dont `depart <= jourDuFormulaire()` sont comptées |
 | 16 | 18/12 14h36 | 2 | Branchement du historique client sur le calcul de remise (R9) | non commité | `RemiseController::getRemiseParEmail()` calcule le nombre de séjour puis appelle `getRemise()` | La fidélité reste désactivée en haute saison |
+| 17 | 18/12 14h49 | 2 | Calcul de l'acompte à 30 % du net, arrondi au millier supérieur (R12) | non commité | Exemples A, B, D et F : 184 000 Ar, 360 000 Ar, 259 000 Ar et 944 000 Ar | Calcul entier avec `intdiv()` ; l'acompte ne dépasse jamais le net |
+| 18 | 18/12 14h49 | 2 | Exigence du net entier pour une arrivée dans moins de 7 jours (R12) | non commité | Exemple G : net 2 340 000 Ar exigé en entier le 26/02/2027 pour une arrivée le 01/03/2027 | `Dates::ecartJours()` compare la date du jour simulée et l'arrivée ; 7 jours exacts donnent encore 30 % |
 
 ## Relectures croisées
 

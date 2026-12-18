@@ -54,3 +54,11 @@ CREATE TABLE taxe (
     "date"  TEXT    NOT NULL
 );
 CREATE INDEX idx_taxe_date ON taxe("date", id);
+
+CREATE TABLE acompte (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    taux        INTEGER NOT NULL CHECK (taux > 0 AND taux <= 100),
+    arrondi     INTEGER NOT NULL CHECK (arrondi > 0),
+    delai_jours INTEGER NOT NULL CHECK (delai_jours >= 0),
+    "date"      TEXT    NOT NULL
+);

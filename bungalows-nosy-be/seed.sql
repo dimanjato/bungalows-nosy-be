@@ -28,5 +28,8 @@ INSERT INTO saison (id, libelle, coefficient, dateDebut, dateFin) VALUES
  (7, 'HAUTE', 150, '01-01', '01-05');
 
 INSERT INTO taxe (id, montant, "date") VALUES
- (1, 1800, '2025-01-01'),
+  (1, 1800, '2025-01-01'),
  (2, 2000, '2026-01-01');
+
+INSERT INTO acompte (taux, arrondi, delai_jours, "date") VALUES
+ (30, 1000, 7, '2026-01-01');
