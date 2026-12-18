@@ -13,6 +13,8 @@ require_once __DIR__ . '/../src/utils.php';
 $reservationController = new ReservationController();
 Flight::route('GET /', [$reservationController, 'page']);
 
+Flight::post('/reserver', [ReservationController::class, 'reserver']);
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation

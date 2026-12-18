@@ -4,6 +4,10 @@ declare(strict_types=1);
 namespace Bungalows\Controllers;
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Controllers\RemiseController;
+use Bungalows\Controllers\TaxeController;
+use Bungalows\Controllers\AcompteController;
 use Bungalows\Models\BungalowModel;
 use Bungalows\Models\FermetureModel;
 use Bungalows\Models\ReservationModel;
@@ -98,5 +102,69 @@ final class ReservationController
         }
 
         return $nombre;
+    }
+
+    public function reserver(): void
+    {
+        $d = Flight::request()->data;
+
+        $idBungalow   = (int) $d->id_bungalow;
+        $arrivee      = (string) $d->arrivee;
+        $depart       = (string) $d->depart;
+        $adultes      = (int) $d->adultes;
+        $enfants      = (int) $d->enfants;
+        $email        = trim((string) $d->email);
+        $nomClient    = trim((string) $d->nom_client);
+
+        // 1. Vérifier la disponibilité
+        if (!$this->verifierDisponibiliteReservation($idBungalow, $arrivee, $depart)) {
+            Flight::json(['ok' => false, 'message' => 'Séjour indisponible']);
+            return;
+        }
+
+        // 2. Calculer le nombre de nuits
+        $nuits = count(Dates::nuits($arrivee, $depart));
+
+        // 3. Récupérer le prix de base du bungalow (simple exemple)
+        // On suppose ici que le prix par nuit est stocké dans la base bungalow.
+        // Pour l'instant, on utilise un montant fixe en attendant le vrai calcul.
+        $sousTotal = 200000; // exemple : 200 000 Ar pour le séjour
+
+        // 4. Calculer la remise (longue durée + fidélité + haute saison)
+        $remiseCtrl = new RemiseController();
+        $remise     = $remiseCtrl->getRemise($arrivee, $depart, 0, null);
+        $pourcentage = $remise['pourcentage'] ?? 0;
+
+        // 5. Calculer la taxe de séjour (adultes, 7 premières nuits)
+        $taxeCtrl = new TaxeController();
+        $taxe = $taxeCtrl->getTaxeSejour($adultes, $arrivee, $depart); // int
+
+        // 6. Calculer le net et l’acompte
+        $remiseAppliquée = (new RemiseController())->applyRemise($sousTotal, $remise);
+        $net = $sousTotal - $remiseAppliquée;
+
+        $acompteCtrl = new AcompteController();
+        $acompte = $acompteCtrl->getAcompte($net, $arrivee); // utilise la règle stockée en base
+
+        // 7. Insérer la réservation via le modèle
+        $modele = new ReservationModel();
+        $ok = $modele->reserver(
+            $idBungalow,
+            $arrivee,
+            $depart,
+            $adultes,
+            $enfants,
+            $email,
+            $nomClient,
+            $net,
+            $taxe,
+            $acompte,
+            $pourcentage
+        );
+
+        Flight::json([
+            'ok'        => $ok,
+            'message'   => $ok ? 'Réservation confirmée' : 'Échec de la réservation',
+        ]);
     }
 }
