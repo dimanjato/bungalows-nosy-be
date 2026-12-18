@@ -12,6 +12,7 @@
 | 2 | 18/12 11h40 | 1 | Contrôle de capacité et d'adulte (R3, R4) | `df8d16` | Vanille 2 / 5 enfants : refus | Arrondi supérieur oublié au premier essai |
 | 3 | 18/12 12h05 | 1 | Route `POST /devis`, affichage des refus | `df8d16` | 15 essais du niveau 1 | Tous réussis sauf la date invalide, testée avec `curl` |
 | 4 | 18/12 14h10 | 2.1 | Tarification de base (R5, R6, R7, entiers, détail nuit par nuit) | `d21c776` | Calcul nuit par nuit, majoration WE +20 %, durées min 5/3/1 nuits, détail affiché | Erreur de syntaxe `$tarif` corrigée (accolade fermante en trop dans `devis()`) ; tout en `int` (`intdiv`) sans `float` |
+| 5 | 18/12 14h42 | 3.1 | Gardes d'annulation, jours avant arrivée et annulation logique (`ReservationModel`) | `53bcc78` | 5 cas via `test_annulation.php` (inexistante, déjà `ANNULEE`, date >= départ, valide HS +20j, `UPDATE` logique) | Tous réussis ; seuils de pénalité R13/R14 et table `NOTES.md` restants à compléter |
 
 ## Relectures croisées
 
