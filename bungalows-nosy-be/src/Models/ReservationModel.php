@@ -29,6 +29,15 @@ final class ReservationModel
             ->fetchAll();
     }
 
+    public function parId(int $id): ?array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM reservation WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $row === false ? null : $row;
+    }
+
     /**
      * Valide les règles R1 (dates), R3 (capacité) et R4 (adultes et durée max 30 nuits).
      * Retourne un tableau de messages d'erreur (vide si tout est valide).
@@ -226,6 +235,99 @@ final class ReservationModel
             'min_nuits' => $minNuits,
             'erreurs' => $erreurs,
         ];
+    }
+
+    /**
+     * Vérifie si une réservation peut être annulée à la date donnée
+     * et retourne le nombre de jours entiers avant l'arrivée.
+     *
+     * @return array{
+     *   erreurs: string[],
+     *   jours_avant_arrivee: int,
+     *   arrivee_haute_saison: bool
+     * }
+     */
+    public function verifierAnnulation(
+        ?array $reservation,
+        string $dateAnnulationStr,
+        ?DateTimeZone $tz = null
+    ): array {
+        if ($reservation === null) {
+            return [
+                'erreurs' => ['Réservation introuvable.'],
+                'jours_avant_arrivee' => 0,
+                'arrivee_haute_saison' => false,
+            ];
+        }
+
+        if (($reservation['statut'] ?? '') === 'ANNULEE') {
+            return [
+                'erreurs' => ['Cette réservation est déjà annulée.'],
+                'jours_avant_arrivee' => 0,
+                'arrivee_haute_saison' => false,
+            ];
+        }
+
+        $zone = $tz ?? new DateTimeZone(date_default_timezone_get() ?: 'Indian/Antananarivo');
+        $dateAnnulation = $this->parserDateValide($dateAnnulationStr, $zone);
+        $arrivee = $this->parserDateValide((string) ($reservation['arrivee'] ?? ''), $zone);
+        $depart = $this->parserDateValide((string) ($reservation['depart'] ?? ''), $zone);
+
+        if ($dateAnnulation === null || $arrivee === null || $depart === null) {
+            return [
+                'erreurs' => ['Dates invalides pour traiter l\'annulation.'],
+                'jours_avant_arrivee' => 0,
+                'arrivee_haute_saison' => false,
+            ];
+        }
+
+        if ($dateAnnulation >= $depart) {
+            return [
+                'erreurs' => ['L\'annulation n\'est plus possible à la date du départ ou après.'],
+                'jours_avant_arrivee' => 0,
+                'arrivee_haute_saison' => false,
+            ];
+        }
+
+        $joursAvantArrivee = $dateAnnulation < $arrivee
+            ? (int) $dateAnnulation->diff($arrivee)->days
+            : 0;
+
+        [, , $estHauteSaison] = $this->analyserPeriodeNuit($arrivee);
+
+        return [
+            'erreurs' => [],
+            'jours_avant_arrivee' => $joursAvantArrivee,
+            'arrivee_haute_saison' => $estHauteSaison,
+        ];
+    }
+
+    /**
+     * Effectue l'annulation logique sans supprimer la ligne (UPDATE).
+     * Vérifie bien les noms exacts des colonnes dans ta table SQLite `reservation`.
+     */
+    public function enregistrerAnnulation(
+        int $id,
+        int $penalite,
+        int $remboursement,
+        string $dateAnnulationStr
+    ): void {
+        $stmt = $this->db->prepare(
+            'UPDATE reservation
+             SET statut = :statut,
+                 penalite = :penalite,
+                 remboursement = :remboursement,
+                 annulee_le = :annulee_le
+             WHERE id = :id'
+        );
+
+        $stmt->execute([
+            ':statut' => 'ANNULEE',
+            ':penalite' => $penalite,
+            ':remboursement' => $remboursement,
+            ':annulee_le' => $dateAnnulationStr,
+            ':id' => $id,
+        ]);
     }
 
     /**

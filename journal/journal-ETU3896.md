@@ -11,7 +11,7 @@
 | 1 | 18/12 11h20 | 1 | Validation des dates (R1) | `df8d16` | Départ = arrivée : refus | `2027-2-5` acceptée à tort, lecture stricte du format |
 | 2 | 18/12 11h40 | 1 | Contrôle de capacité et d'adulte (R3, R4) | `df8d16` | Vanille 2 / 5 enfants : refus | Arrondi supérieur oublié au premier essai |
 | 3 | 18/12 12h05 | 1 | Route `POST /devis`, affichage des refus | `df8d16` | 15 essais du niveau 1 | Tous réussis sauf la date invalide, testée avec `curl` |
-| 4 | 18/12 14h10 | 2.1 | Tarification de base (R5, R6, R7, entiers, détail nuit par nuit) | `df8d16e` | Calcul nuit par nuit, majoration WE +20 %, durées min 5/3/1 nuits, détail affiché | Erreur de syntaxe `$tarif` corrigée (accolade fermante en trop dans `devis()`) ; tout en `int` (`intdiv`) sans `float` |
+| 4 | 18/12 14h10 | 2.1 | Tarification de base (R5, R6, R7, entiers, détail nuit par nuit) | `d21c776` | Calcul nuit par nuit, majoration WE +20 %, durées min 5/3/1 nuits, détail affiché | Erreur de syntaxe `$tarif` corrigée (accolade fermante en trop dans `devis()`) ; tout en `int` (`intdiv`) sans `float` |
 
 ## Relectures croisées
 
