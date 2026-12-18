@@ -120,7 +120,7 @@ final class ReservationController
         $nomClient    = trim((string) $d->nom_client);
 
         // 1. Vérifier la disponibilité
-        if (!$this->verifierDisponibiliteReservation($idBungalow, $arrivee, $depart)) {
+        if ($this->verifierDisponibiliteReservation($idBungalow, $arrivee, $depart)) {
             Flight::json(['ok' => false, 'message' => 'Séjour indisponible']);
             return;
         }
