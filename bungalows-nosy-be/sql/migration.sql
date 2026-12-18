@@ -22,6 +22,21 @@ CREATE TABLE IF NOT EXISTS statut (
     libelle TEXT    NOT NULL UNIQUE
 );
 
+CREATE TABLE IF NOT EXISTS saison (
+    id          INTEGER PRIMARY KEY,
+    libelle     TEXT    NOT NULL CHECK (libelle IN ('BASSE','MOYENNE','HAUTE')),
+    coefficient INTEGER NOT NULL CHECK (coefficient > 0),
+    dateDebut   TEXT    NOT NULL,
+    dateFin     TEXT    NOT NULL,
+    CHECK (dateFin >= dateDebut)
+);
+
+CREATE TABLE IF NOT EXISTS taxe (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    montant INTEGER NOT NULL CHECK (montant > 0),
+    "date"  TEXT    NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS remise_reservation (
     id             INTEGER PRIMARY KEY,
     id_reservation INTEGER NOT NULL REFERENCES reservation(id) ON DELETE CASCADE,
@@ -49,8 +64,22 @@ INSERT OR IGNORE INTO remise (id, libelle, pourcentage, dateDebut, dateFin) VALU
  (4, 'Fidélité 8 %', 8, '2026-01-01', '9999-12-31');
 
 INSERT OR IGNORE INTO statut (id, libelle) VALUES
- (1, 'CONFIRMEE'),
- (2, 'ANNULEE');
+  (1, 'CONFIRMEE'),
+  (2, 'ANNULEE');
+
+INSERT OR IGNORE INTO saison (id, libelle, coefficient, dateDebut, dateFin) VALUES
+  (1, 'BASSE', 100, '01-06', '04-30'),
+  (2, 'MOYENNE', 120, '05-01', '07-14'),
+  (3, 'HAUTE', 150, '07-15', '09-15'),
+  (4, 'MOYENNE', 120, '09-16', '11-30'),
+  (5, 'BASSE', 100, '12-01', '12-14'),
+  (6, 'HAUTE', 150, '12-15', '12-31'),
+  (7, 'HAUTE', 150, '01-01', '01-05');
+
+INSERT OR IGNORE INTO taxe (id, montant, "date") VALUES
+  (1, 1800, '2025-01-01'),
+  (2, 2000, '2026-01-01');
+
 
 UPDATE reservation
 SET id_prix = (
@@ -85,8 +114,9 @@ WHERE r.statut = 'ANNULEE'
 CREATE INDEX IF NOT EXISTS idx_reservation_id_prix ON reservation(id_prix);
 CREATE INDEX IF NOT EXISTS idx_remise_reservation_reservation ON remise_reservation(id_reservation);
 CREATE INDEX IF NOT EXISTS idx_status_reservation_reservation ON status_reservation(id_reservation);
+CREATE INDEX IF NOT EXISTS idx_taxe_date ON taxe("date", id);
 
 COMMIT;
 
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;

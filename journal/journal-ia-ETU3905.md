@@ -17,6 +17,9 @@
 | 7   | 13h38 | OpenCode / big-pickle | Créer les tables `tarif`, `remise`, `statut` et les tables de liaison avec une migration SQLite. | Modifiée | Ajout de `id_prix` dans `reservation`, des indexes et des données initiales ; `schema.sql` et `seed.sql` alignés avec la migration. | Migration exécutée sur une copie puis sur la base réelle ; contrôle du schéma et des données avec Node/sqlite. | non commité |
 | 8   | 13h38 | OpenCode / big-pickle | Créer un model et un controller par table, puis ajouter `getRemise()` et `applyRemise()`. | Modifiée | SQL placée dans les models ; logique de choix de remise et calcul du net placés dans `RemiseController` ; contrôleurs d'accès créés pour les nouvelles tables. | Vérification des règles R8 à R10 : 15 % dès 14 nuits, 10 % dès 7 nuits, fidélité 5 %/8 %, non-cumul et priorité à la durée en cas d'égalité. | non commité |
 | 9   | 13h38 | OpenCode / big-pickle | Renommer les fonctions avec des noms plus explicites du type `getRemise` et `getReservationConfirmees`. | Gardée | Renommage en `getReservationsConfirmeesParBungalow()`, `getBungalows()`, `getRemisesActivesLe()`, `verifierDisponibiliteReservation()`, etc. ; mise à jour de tous les appels. | Recherche des anciens noms dans `src/` : seules les fonctions historiques de `Cheuvauchement-Back.php` restent inchangées. | non commité |
+| 10  | 13h50 | OpenCode / big-pickle | Ajouter la règle R9 qui supprime la remise fidélité si une nuit est de haute saison. | Modifiée | `getRemise()` accepte désormais les dates d'arrivée et de départ ; `SaisonController` détecte les nuits du 15/07 au 15/09 et du 15/12 au 05/01. | Vérification sur 13 → 18 juillet 2027 : aucune remise ; sur 8 → 15 février 2027 : remise longue durée 10 % conservée. | non commité |
+| 11  | 13h50 | OpenCode / big-pickle | Ajouter la règle R11 de taxe de séjour. | Gardée | Création de `TaxeController::getTaxeSejour()` avec 2 000 Ar par adulte et par nuit, limité aux 7 premières nuits. | Vérification : 2 adultes sur 3 nuits donnent 12 000 Ar ; 2 adultes sur 14 nuits donnent 28 000 Ar. | non commité |
+| 12  | 14h04 | OpenCode / big-pickle | Créer les tables `saison` et `taxe` et prendre le montant de taxe le plus récent. | Modifiée | Création de `SaisonModel`, `TaxeModel` et de `migration-saison-taxe.sql` ; les controllers utilisent désormais la base au lieu des constantes. | Migration validée avec Node/sqlite : 7 saisons, 2 taxes, taxe 2 000 Ar retenue pour une arrivée en 2027, saison `HAUTE` le 17/07/2027. | non commité |
 
 ## Bilan personnel
 
@@ -29,6 +32,9 @@
 7. J'ai utilisé l'IA pour concevoir la migration des tables de tarification, de remise et de statut sans casser les données existantes.
 8. J'ai vérifié que le calcul de remise respecte le non-cumul et la priorité à la remise longue durée en cas d'égalité.
 9. J'ai remplacé les noms courts ou ambigus par des noms explicites pour rendre le code plus lisible.
+10. J'ai déplacé la détection de haute saison dans un contrôleur dédié pour éviter de dupliquer les bornes de dates.
+11. J'ai isolé le calcul de la taxe dans un contrôleur distinct afin de garder le calcul du net indépendant.
+12. J'ai déplacé les bornes de saison et les montants de taxe dans la base pour pouvoir les faire évoluer sans modifier le code.
 
 ## Déclaration
 

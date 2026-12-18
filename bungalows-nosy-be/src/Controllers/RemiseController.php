@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bungalows\Controllers;
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Models\RemiseModel;
 
 final class RemiseController
@@ -21,12 +22,16 @@ final class RemiseController
         return $this->remises->getRemises();
     }
 
-    public function getRemise(string $date, int $nbNuits, int $sejoursTermines = 0, bool $hauteSaison = false): ?array
+    public function getRemise(string $arrivee, string $depart, int $sejoursTermines = 0, ?bool $hauteSaison = null): ?array
     {
+        $date = substr($arrivee, 0, 10);
+        $nbNuits = count(Dates::nuits($arrivee, $depart));
+        $saison = new SaisonController();
+        $enHauteSaison = $hauteSaison ?? $saison->contientNuitHauteSaison($arrivee, $depart);
         $choisie = null;
 
         foreach ($this->remises->getRemisesActivesLe($date) as $remise) {
-            if (!$this->estRemiseEligible($remise, $nbNuits, $sejoursTermines, $hauteSaison)) {
+            if (!$this->estRemiseEligible($remise, $nbNuits, $sejoursTermines, $enHauteSaison)) {
                 continue;
             }
 
@@ -54,7 +59,8 @@ final class RemiseController
         return $montant - $reduction;
     }
 
-    private function estRemiseEligible(array $remise,int $nbNuits,int $sejoursTermines,bool $hauteSaison): bool {
+    private function estRemiseEligible(array $remise, int $nbNuits, int $sejoursTermines, bool $hauteSaison): bool
+    {
         $libelle = strtolower((string) $remise['libelle']);
 
         if ($nbNuits >= 14 && str_contains($libelle, '14 nuits')) {
