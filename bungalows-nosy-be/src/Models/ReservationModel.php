@@ -29,6 +29,7 @@ final class ReservationModel
             ->fetchAll();
     }
 
+
     public function getReservationsConfirmeesParBungalow(int $idBungalow): array
     {
         $requete = $this->db->prepare(
@@ -137,5 +138,141 @@ final class ReservationModel
         }
 
         return $date->setTime(0, 0, 0);
+    }
+
+    /**
+     * Calcule la tarification de base nuit par nuit en entiers (sans float)
+     * et vérifie les durées minimales (R5, R6, R7).
+     *
+     * @return array{
+     *   nuits: int,
+     *   sous_total: int,
+     *   detail: array<int, array{0: string, 1: int}>,
+     *   a_haute_saison: bool,
+     *   a_noel_nouvel_an: bool,
+     *   min_nuits: int,
+     *   erreurs: string[]
+     * }
+     */
+    public function calculerTarificationBase(
+        int $prixBase,
+        string $arriveeStr,
+        string $departStr,
+        ?DateTimeZone $tz = null
+    ): array {
+        $zone = $tz ?? new DateTimeZone(date_default_timezone_get() ?: 'Indian/Antananarivo');
+        $arrivee = DateTimeImmutable::createFromFormat('!' . self::FORMAT_DATE, $arriveeStr, $zone);
+        $depart = DateTimeImmutable::createFromFormat('!' . self::FORMAT_DATE, $departStr, $zone);
+
+        if (!$arrivee instanceof DateTimeImmutable || !$depart instanceof DateTimeImmutable) {
+            return [
+                'nuits' => 0,
+                'sous_total' => 0,
+                'detail' => [],
+                'a_haute_saison' => false,
+                'a_noel_nouvel_an' => false,
+                'min_nuits' => 1,
+                'erreurs' => ['Dates invalides pour le calcul tarifaire.'],
+            ];
+        }
+
+        $arrivee = $arrivee->setTime(0, 0, 0);
+        $depart = $depart->setTime(0, 0, 0);
+
+        $detail = [];
+        $sousTotal = 0;
+        $nbNuits = 0;
+        $aHauteSaison = false;
+        $aNoelNouvelAn = false;
+
+        $courant = $arrivee;
+        while ($courant < $depart) {
+            $nbNuits++;
+
+            // R5 : déterminer la saison et repérer Noël / Nouvel An
+            [$saisonLabel, $coeffSaisonPct, $estHauteSaison, $estNoelNouvelAn] =
+                $this->analyserPeriodeNuit($courant);
+
+            if ($estHauteSaison) {
+                $aHauteSaison = true;
+            }
+            if ($estNoelNouvelAn) {
+                $aNoelNouvelAn = true;
+            }
+
+            // R6 : jour de la semaine (5 = vendredi, 6 = samedi en format ISO 'N')
+            $jourIso = (int) $courant->format('N');
+            $estWeekend = ($jourIso === 5 || $jourIso === 6);
+            $coeffWeekendPct = $estWeekend ? 120 : 100; // +20 % les vendredis et samedis
+
+            // Calcul 100 % entier (sans float) :
+            // On applique d'abord le coefficient saisonnier, puis la majoration week-end.
+            $prixApresSaison = intdiv($prixBase * $coeffSaisonPct, 100);
+            $prixNuit = intdiv($prixApresSaison * $coeffWeekendPct, 100);
+
+            $sousTotal += $prixNuit;
+
+            $libelleNuit = sprintf(
+                '%s (%s, %s%s)',
+                $courant->format('Y-m-d'),
+                $courant->format('D'),
+                $saisonLabel,
+                $estWeekend ? ', +20% WE' : ''
+            );
+            $detail[] = [$libelleNuit, $prixNuit];
+
+            $courant = $courant->modify('+1 day');
+        }
+
+        // R7 : durées minimales (5 nuits Noël/Nouvel An, 3 nuits haute saison, 1 nuit sinon)
+        $minNuits = 1;
+        if ($aNoelNouvelAn) {
+            $minNuits = 5;
+        } elseif ($aHauteSaison) {
+            $minNuits = 3;
+        }
+
+        $erreurs = [];
+        if ($nbNuits < $minNuits) {
+            $erreurs[] = sprintf(
+                'Durée insuffisante : %d nuit(s) demandée(s), %d nuit(s) minimum exigée(s) pour cette période.',
+                $nbNuits,
+                $minNuits
+            );
+        }
+
+        return [
+            'nuits' => $nbNuits,
+            'sous_total' => $sousTotal,
+            'detail' => $detail,
+            'a_haute_saison' => $aHauteSaison,
+            'a_noel_nouvel_an' => $aNoelNouvelAn,
+            'min_nuits' => $minNuits,
+            'erreurs' => $erreurs,
+        ];
+    }
+
+    /**
+     * Identifie la saison d'une nuit donnée.
+     * Adapte les bornes MM-DD et les coefficients en pourcentage selon les règles exactes du sujet.
+     *
+     * @return array{0: string, 1: int, 2: bool, 3: bool}
+     */
+    private function analyserPeriodeNuit(DateTimeImmutable $nuit): array
+    {
+        $mmdd = $nuit->format('m-d');
+
+        // Repérage Noël / Nouvel An (ex. du 20 déc. au 5 janv.) : à caler sur ton sujet
+        $estNoelNouvelAn = ($mmdd >= '12-20' || $mmdd <= '01-05');
+
+        $mois = (int) $nuit->format('n');
+        if ($estNoelNouvelAn || in_array($mois, [7, 8], true)) {
+            return ['Haute saison', 120, true, $estNoelNouvelAn];
+        }
+        if (in_array($mois, [4, 5, 6, 9, 10, 11], true)) {
+            return ['Moyenne saison', 100, false, $estNoelNouvelAn];
+        }
+
+        return ['Basse saison', 100, false, $estNoelNouvelAn];
     }
 }

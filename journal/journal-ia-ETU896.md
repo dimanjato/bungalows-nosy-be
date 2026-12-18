@@ -8,9 +8,10 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` : le départ et l'arrivée du même jour étaient refusés | Tableau de l'énoncé : 4 cas sur 4, essai Ylang 14 → 16 janvier | `b73c0d8` |
-| 2 | 11h35 | Assistant X, modèle Y | Pourquoi `2027-2-5` est acceptée par ma validation | Gardée | Lecture stricte du format avec `Dates::lire` | Jeu d'essai « départ = arrivée » et essai avec `curl` | `91d2e6c` |
-| 3 | 15h05 | Assistant X, modèle Y | Seuils d'annulation en haute saison | Modifiée | Seuil de 14 jours mal placé : refait avec ma table de décision | Annulations du 28 juillet et du 7 août 2027 | `2a6b9c0` |
+| 1 | 12h30 | Gemini | Ajouter la validation des dates, de la capacité et de la durée sur la demande | Modifiée | Placée dans `ReservationModel`, capacité ajustée avec `intdiv($enfants + 1, 2)` (2 enfants = 1 place) et retour anticipé retiré pour tout afficher | Tests dates invalides/passées, `départ <= arrivée`, `> 30` nuits, `adultes < 1`, capacité et relecture du code | `df8d16e` |
+| 2 | 12h55 | Gemini | Adapter l'appel de validation dans `ReservationController` pour `POST /devis` | Gardée | Branché sur `$this->reservations->validerDemande(...)` et renvoyé les erreurs dans `$resultat['erreurs']` | Relecture de `ReservationController` et de la vue `accueil` (`$resultat['erreurs']`) | `df8d16e` |
+| 3 | 13h07 | Gemini | Diagnostiquer l'erreur `500` lors de l'envoi de `POST /devis` | Gardée | Lancement du serveur avec `display_errors=1` pour identifier la cause exacte de l'erreur `500` | Test `POST /devis` sur le serveur intégré PHP et vérification de la méthode `BungalowModel` | `df8d16e` |
+| 4 | 13h20 | Gemini | Comprendre la logique de tarification nuit par nuit (2.1) et charger le seed SQLite | Gardée | Création du schéma dans un fichier SQLite persistant et insertion des données (`bungalow`, `fermeture`, `reservation`) | Vérification `.tables` et `SELECT COUNT(*)` ; validation niveau 1 confirmée sur `POST /devis` | `df8d16e` |
 
 ## Bilan personnel
 
@@ -22,3 +23,5 @@
 
 - [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [x] Je peux expliquer l'ensemble du code livré.
+
+df8d16e

@@ -57,6 +57,8 @@ final class ReservationController
         ];
     }
 
+    public function devis(): void
+
     private function estChevauchement(string $arrivee1, string $depart1, string $arriveeExistant2, string $departExistant2): bool
     {
         return $arrivee1 < $departExistant2 && $depart1 > $arriveeExistant2;
@@ -104,7 +106,7 @@ final class ReservationController
    public function devis(): void
     {
         $saisie = $this->demande();
-        $bungalow = $this->bungalows->parId($saisie['id_bungalow']); // adapte au nom exact dans BungalowModel
+        $bungalow = $this->bungalows->parId($saisie['id_bungalow']);
 
         if ($bungalow === null) {
             $this->page([
@@ -141,12 +143,35 @@ final class ReservationController
             return;
         }
 
+        $tarif = $this->reservations->calculerTarificationBase(
+            (int) $bungalow['prix_base'],
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $tz
+        );
+
+        if ($tarif['erreurs'] !== []) {
+            $this->page([
+                'jour' => $jourStr,
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => $tarif['erreurs'],
+                ],
+            ]);
+            return;
+        }
+
         $this->page([
             'jour' => $jourStr,
             'saisie' => $saisie,
-            'message' => [
-                'type' => 'ok',
-                'texte' => 'Demande valide au niveau 1.',
+            'resultat' => [
+                'lignes' => [
+                    ['Bungalow', $bungalow['nom']],
+                    ['Nombre de nuits', (string) $tarif['nuits']],
+                    ['Sous-total (avant remises)', number_format($tarif['sous_total'], 0, ',', ' ') . ' Ar'],
+                ],
+                'detail' => $tarif['detail'],
+                'reservable' => false,
             ],
         ]);
     }
