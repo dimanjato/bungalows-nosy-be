@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RATSIMA Andriamalala Tsilavo
 **Numéro étudiant :** ETU003905
-**Binôme avec :** RAKOTO Andrianina (ETU1)
+**Binôme avec :** MANJATONIELA Finaritra Daniellah  (ETU1)
 
 ## Journal
 
