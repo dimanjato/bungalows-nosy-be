@@ -8,9 +8,9 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 12h37 | 1 | Condition de chevauchement entre deux périodes (R2) | `10583c454fbd8153504714092863ffb5a1ff6bca` | Tableau à la main : 4 cas sur 4 | Dessin de deux segments fait sur papier avant de coder |
-| 2 | 18/12 12h37 | 1 | Requête SQL de disponibilité, réservations confirmées | `44e89c6aa11f936f493e300d057a6a8057d1648b` | Ylang 13 → 15 janvier : refus | Réservation annulée encore bloquante, filtre sur le statut ajouté |
-| 3 | 18/12 12h37 | 1 | Fermetures dans la disponibilité | `7cd9dd7304d05564a28f4818eec2e35de6c7f6be` | Vanille 8 → 10 mars : accepté | Bornes identiques à celles des réservations |
+| 1 | 18/12 12h37 | 1 | Condition de chevauchement entre deux périodes (R2) | `10583c4` | Tableau à la main : 4 cas sur 4 | Dessin de deux segments fait sur papier avant de coder |
+| 2 | 18/12 12h37 | 1 | Requête SQL de disponibilité, réservations confirmées | `44e89c6` | Ylang 13 → 15 janvier : refus | Réservation annulée encore bloquante, filtre sur le statut ajouté |
+| 3 | 18/12 12h37 | 1 | Fermetures dans la disponibilité | `7cd9dd7` | Vanille 8 → 10 mars : accepté | Bornes identiques à celles des réservations |
 | 4 | 18/12 13h30 | 2 | Séjour minimal (R7) | `d4c2e76` | 24 → 27 décembre 2027 : refus | La boucle sur les nuits ne s'arrête pas à la première nuit de haute saison |
 | 5 | 18/12 14h10 | 2 | Remises, non-cumul, fidélité (R8 à R10) | `3b5a8f1` | Exemples C, D, D2, E | Fidélité absente en haute saison, testée sur E |
 | 6 | 18/12 14h40 | 2 | Taxe et acompte (R11, R12) | `f6e07c3` | Exemples G et H | Acompte arrondi au millier supérieur |
