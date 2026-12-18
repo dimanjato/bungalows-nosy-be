@@ -7,6 +7,7 @@ namespace Bungalows\Controllers;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Models\RemiseModel;
+use function Bungalows\jourDuFormulaire;
 
 final class RemiseController
 {
@@ -41,6 +42,14 @@ final class RemiseController
         }
 
         return $choisie;
+    }
+
+    public function getRemiseParEmail(string $email, string $arrivee, string $depart, ?bool $hauteSaison = null): ?array
+    {
+        $clients = new ReservationController();
+        $sejoursTermines = $clients->getNombreSejoursTermines($email, jourDuFormulaire());
+
+        return $this->getRemise($arrivee, $depart, $sejoursTermines, $hauteSaison);
     }
 
     public function applyRemise(int $montant, ?array $remise): int

@@ -22,6 +22,8 @@
 | 12 | 18/12 13h50 | 2 | Calcul de la taxe de séjour à 2 000 Ar par adulte et par nuit sur 7 nuits maximum (R11) | non commité | 3 nuits, 2 adultes : 12 000 Ar ; 14 nuits, 2 adultes : 28 000 Ar | Enfants non comptés ; taxe plafonnée à 7 nuits dans `TaxeController` |
 | 13 | 18/12 14h04 | 2 | Création des tables `saison` et `taxe`, avec migration SQLite et models dédiés | non commité | Migration appliquée : 7 saisons, 2 taxes ; taxe retenue le 13/07/2027 = 2 000 Ar | `SaisonController` utilise `saison` ; `TaxeController` utilise la taxe la plus récente avant l'arrivée |
 | 14 | 18/12 14h04 | 2 | Remplacement des bornes et du montant codés en dur par les données des tables `saison` et `taxe` | non commité | 17 juillet 2027 : saison `HAUTE` ; 13 juillet 2027 : taxe 2 000 Ar au lieu de 1 800 Ar | Relecture SQL : requêtes paramétrées dans les models, décision métier dans les controllers |
+| 15 | 18/12 14h36 | 2 | Comptage des séjours terminés à partir du courriel (R9) | non commité | `Jean@gmail.com`, `  JEAN@GMAIL.COM  ` et `jean@gmail.com` donnent le même nombre de séjours terminés | Seules les réservations `CONFIRMEE` dont `depart <= jourDuFormulaire()` sont comptées |
+| 16 | 18/12 14h36 | 2 | Branchement du historique client sur le calcul de remise (R9) | non commité | `RemiseController::getRemiseParEmail()` calcule le nombre de séjour puis appelle `getRemise()` | La fidélité reste désactivée en haute saison |
 
 ## Relectures croisées
 

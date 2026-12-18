@@ -66,8 +66,8 @@
 ### 2.2 Remises et calcul final — Personne B
 
 - [x] **R8 — Remise longue durée :** 10 % dès 7 nuits et 15 % dès 14 nuits.
-- [ ] **R9 — Historique client :** compter les séjours terminés à partir du courriel.
-- [ ] **R9 — Identification :** ignorer les majuscules et les espaces autour du courriel.
+- [x] **R9 — Historique client :** compter les séjours terminés à partir du courriel.
+- [x] **R9 — Identification :** ignorer les majuscules et les espaces autour du courriel.
 - [x] **R9 — Fidélité :** appliquer 5 % dès 2 séjours terminés et 8 % dès 5 séjours.
 - [x] **R9 — Haute saison :** désactiver la remise fidélité si une nuit est de haute saison.
 - [x] **R10 — Remises :** ne pas cumuler les remises et retenir la plus avantageuse.

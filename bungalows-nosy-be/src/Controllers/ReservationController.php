@@ -85,4 +85,18 @@ final class ReservationController
 
         return false;
     }
+
+    public function getNombreSejoursTermines(string $email, string $jour): int
+    {
+        $emailNormalise = strtolower(trim($email));
+        $nombre = 0;
+
+        foreach ($this->reservations->getReservationsConfirmeesParEmail($emailNormalise) as $reservation) {
+            if ((string) $reservation['depart'] <= $jour) {
+                $nombre++;
+            }
+        }
+
+        return $nombre;
+    }
 }

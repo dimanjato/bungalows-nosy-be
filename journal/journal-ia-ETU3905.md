@@ -20,6 +20,8 @@
 | 10  | 13h50 | OpenCode / big-pickle | Ajouter la règle R9 qui supprime la remise fidélité si une nuit est de haute saison. | Modifiée | `getRemise()` accepte désormais les dates d'arrivée et de départ ; `SaisonController` détecte les nuits du 15/07 au 15/09 et du 15/12 au 05/01. | Vérification sur 13 → 18 juillet 2027 : aucune remise ; sur 8 → 15 février 2027 : remise longue durée 10 % conservée. | non commité |
 | 11  | 13h50 | OpenCode / big-pickle | Ajouter la règle R11 de taxe de séjour. | Gardée | Création de `TaxeController::getTaxeSejour()` avec 2 000 Ar par adulte et par nuit, limité aux 7 premières nuits. | Vérification : 2 adultes sur 3 nuits donnent 12 000 Ar ; 2 adultes sur 14 nuits donnent 28 000 Ar. | non commité |
 | 12  | 14h04 | OpenCode / big-pickle | Créer les tables `saison` et `taxe` et prendre le montant de taxe le plus récent. | Modifiée | Création de `SaisonModel`, `TaxeModel` et de `migration-saison-taxe.sql` ; les controllers utilisent désormais la base au lieu des constantes. | Migration validée avec Node/sqlite : 7 saisons, 2 taxes, taxe 2 000 Ar retenue pour une arrivée en 2027, saison `HAUTE` le 17/07/2027. | non commité |
+| 13  | 14h36 | OpenCode / big-pickle | Compter les séjours terminés à partir du courriel. | Gardée | Ajout de `ReservationModel::getReservationsConfirmeesParEmail()` et `ReservationController::getNombreSejoursTermines()` avec normalisation `strtolower(trim())`. | Vérification via Node/sqlite : le courriel est insensible à la casse et aux espaces ; une réservation annulée ou future n'est pas comptée. | non commité |
+| 14  | 14h36 | OpenCode / big-pickle | Brancher l'historique client sur le calcul de la remise. | Modifiée | `RemiseController::getRemiseParEmail()` calcule le nombre de séjours terminés avant d'appeler `getRemise()`. | Le nombre est obtenu à partir de `jourDuFormulaire()`, puis la remise fidélité suit les seuils de 2 et 5 séjours. | non commité |
 
 ## Bilan personnel
 
@@ -35,6 +37,7 @@
 10. J'ai déplacé la détection de haute saison dans un contrôleur dédié pour éviter de dupliquer les bornes de dates.
 11. J'ai isolé le calcul de la taxe dans un contrôleur distinct afin de garder le calcul du net indépendant.
 12. J'ai déplacé les bornes de saison et les montants de taxe dans la base pour pouvoir les faire évoluer sans modifier le code.
+13. J'ai normalisé le courriel côté controller et laissé le model ne faire que la sélection SQL des réservations confirmées.
 
 ## Déclaration
 

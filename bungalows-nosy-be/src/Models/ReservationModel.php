@@ -32,4 +32,16 @@ final class ReservationModel
 
         return $requete->fetchAll();
     }
+
+    public function getReservationsConfirmeesParEmail(string $email): array
+    {
+        $requete = $this->db->prepare(
+            "SELECT * FROM reservation
+             WHERE LOWER(TRIM(email)) = :email AND statut = 'CONFIRMEE'
+             ORDER BY depart DESC, id DESC"
+        );
+        $requete->execute(['email' => $email]);
+
+        return $requete->fetchAll();
+    }
 }
