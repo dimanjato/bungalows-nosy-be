@@ -103,17 +103,17 @@
 
 ### 3.1 Annulation — Personne A
 
-- [ ] **R13 — Jours :** calculer le nombre de jours avant l'arrivée.
-- [ ] **R13 — Pénalité :** appliquer les taux de 0 %, 30 %, 70 % ou 100 %.
-- [ ] **R14 — Haute saison :** doubler les seuils de jours si la nuit d'arrivée est en haute saison.
-- [ ] **R13 — Remboursement :** calculer le montant à rembourser.
-- [ ] **R13 — Reste dû :** calculer le montant restant à payer.
-- [ ] **Annulation logique :** modifier le statut en `ANNULEE` sans supprimer la ligne.
-- [ ] Enregistrer la pénalité, le remboursement et la date d'annulation.
-- [ ] Refuser une réservation inexistante.
-- [ ] Refuser une réservation déjà annulée.
-- [ ] Refuser une annulation à la date du départ ou après.
-- [ ] Créer la table de décision des pénalités dans `NOTES.md`.
+- [x] **R13 — Jours :** calculer le nombre de jours avant l'arrivée.
+- [x] **R13 — Pénalité :** appliquer les taux de 0 %, 30 %, 70 % ou 100 %.
+- [x] **R14 — Haute saison :** doubler les seuils de jours si la nuit d'arrivée est en haute saison.
+- [x] **R13 — Remboursement :** calculer le montant à rembourser.
+- [x] **R13 — Reste dû :** calculer le montant restant à payer.
+- [x] **Annulation logique :** modifier le statut en `ANNULEE` sans supprimer la ligne.
+- [x] Enregistrer la pénalité, le remboursement et la date d'annulation.
+- [x] Refuser une réservation inexistante.
+- [x] Refuser une réservation déjà annulée.
+- [x] Refuser une annulation à la date du départ ou après.
+- [x] Créer la table de décision des pénalités dans `NOTES.md`.
 
 ### 3.2 Réservation sécurisée — Personne B
 
