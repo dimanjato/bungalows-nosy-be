@@ -30,8 +30,8 @@ final class ReservationController
     public function page(array $extra = []): void
     {
         Flight::render('accueil', $extra + [
-            'bungalows' => $this->bungalows->tous(),
-            'reservations' => $this->reservations->toutesAvecBungalow(),
+            'bungalows' => $this->bungalows->getBungalows(),
+            'reservations' => $this->reservations->getReservationsAvecBungalow(),
             'jour' => jourDuFormulaire(),
             'saisie' => [],
             'resultat' => null,
@@ -55,15 +55,15 @@ final class ReservationController
         ];
     }
 
-    private function isChevauchement(string $arrivee1, string $depart1, string $arriveeExistant2, string $departExistant2): bool
+    private function estChevauchement(string $arrivee1, string $depart1, string $arriveeExistant2, string $departExistant2): bool
     {
         return $arrivee1 < $departExistant2 && $depart1 > $arriveeExistant2;
     }
 
-    private function verifyFermeture(int $idBungalow, string $arrivee, string $depart): bool
+    private function verifierChevauchementFermeture(int $idBungalow, string $arrivee, string $depart): bool
     {
-        foreach ($this->fermetures->pourBungalow($idBungalow) as $fermeture) {
-            if ($this->isChevauchement($arrivee, $depart, $fermeture['debut'], $fermeture['fin'])) {
+        foreach ($this->fermetures->getFermeturesParBungalow($idBungalow) as $fermeture) {
+            if ($this->estChevauchement($arrivee, $depart, $fermeture['debut'], $fermeture['fin'])) {
                 return true;
             }
         }
@@ -71,15 +71,15 @@ final class ReservationController
         return false;
     }
 
-    public function verifyReservation(int $idBungalow, string $arrivee, string $depart): bool
+    public function verifierDisponibiliteReservation(int $idBungalow, string $arrivee, string $depart): bool
     {
-        foreach ($this->reservations->confirmeesParBungalow($idBungalow) as $reservation) {
-            if ($this->isChevauchement($arrivee, $depart, $reservation['arrivee'], $reservation['depart'])) {
+        foreach ($this->reservations->getReservationsConfirmeesParBungalow($idBungalow) as $reservation) {
+            if ($this->estChevauchement($arrivee, $depart, $reservation['arrivee'], $reservation['depart'])) {
                 return true;
             }
         }
 
-        if ($this->verifyFermeture($idBungalow, $arrivee, $depart)) {
+        if ($this->verifierChevauchementFermeture($idBungalow, $arrivee, $depart)) {
             return true;
         }
 

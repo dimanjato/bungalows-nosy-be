@@ -11,7 +11,7 @@ final class ReservationModel
     {
     }
 
-    public function toutesAvecBungalow(): array
+    public function getReservationsAvecBungalow(): array
     {
         return $this->db
             ->query(
@@ -23,7 +23,7 @@ final class ReservationModel
             ->fetchAll();
     }
 
-    public function confirmeesParBungalow(int $idBungalow): array
+    public function getReservationsConfirmeesParBungalow(int $idBungalow): array
     {
         $requete = $this->db->prepare(
             "SELECT * FROM reservation WHERE id_bungalow = :id_bungalow AND statut = 'CONFIRMEE' ORDER BY arrivee ASC"

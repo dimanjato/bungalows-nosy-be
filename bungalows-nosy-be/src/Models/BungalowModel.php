@@ -11,7 +11,7 @@ final class BungalowModel
     {
     }
 
-    public function tous(): array
+    public function getBungalows(): array
     {
         return $this->db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll();
     }

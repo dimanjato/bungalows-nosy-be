@@ -14,6 +14,10 @@
 | 4 | 18/12 13h30 | 2 | Séjour minimal (R7) | `d4c2e76` | 24 → 27 décembre 2027 : refus | La boucle sur les nuits ne s'arrête pas à la première nuit de haute saison |
 | 5 | 18/12 14h10 | 2 | Remises, non-cumul, fidélité (R8 à R10) | `3b5a8f1` | Exemples C, D, D2, E | Fidélité absente en haute saison, testée sur E |
 | 6 | 18/12 14h40 | 2 | Taxe et acompte (R11, R12) | `f6e07c3` | Exemples G et H | Acompte arrondi au millier supérieur |
+| 7 | 18/12 12h53 | 1 | Répartition des fonctions de `Cheuvauchement.php` dans les models/controllers existants (R2) | `94e05fa` | Ylang 13 → 15 janvier : refus ; Vanille 8 → 10 mars : accepté | Aucune requête SQL dans `ReservationController`, aucune logique métier dans les models ; fichier renommé `Cheuvauchement-Back.php` |
+| 8 | 18/12 13h38 | 2 | Création des tables `tarif`, `remise`, `statut` et des tables de liaison, plus migration SQLite (R8 à R10) | non commité | Base migrée : 3 tarifs, 4 remises, 2 statuts, 9 réservations avec `id_prix`, 12 lignes `status_reservation` | `id_prix` ajouté à `reservation` ; migration vérifiée avec Node/sqlite ; `user_version = 1` |
+| 9 | 18/12 13h38 | 2 | Création d'un model et d'un controller pour chaque table, avec `getRemise()` et `applyRemise()` | non commité | `getRemise()` : 14 nuits → 15 %, 7 nuits → 10 %, fidélité 5 %/8 %, haute saison sans fidélité | SQL uniquement dans les models ; calcul du prix net dans `RemiseController` |
+| 10 | 18/12 13h38 | 2 | Renommage des fonctions avec des noms explicites `get...` et `verifier...` | non commité | `getReservationsConfirmeesParBungalow()`, `getBungalows()`, `getRemisesActivesLe()`, `verifierDisponibiliteReservation()` | Relecture des appels : plus d'ancien nom actif hors `Cheuvauchement-Back.php` |
 
 ## Relectures croisées
 
