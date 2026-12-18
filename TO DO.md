@@ -54,14 +54,14 @@
 
 ### 2.1 Tarification de base — Personne A
 
-- [ ] **R5 — Saisons :** identifier les saisons basse, moyenne et haute pour chaque nuit.
-- [ ] **R6 — Week-end :** appliquer une majoration de 20 % les vendredis et samedis.
-- [ ] **R6 — Prix :** calculer le prix de chaque nuit selon les coefficients saisonnier et week-end.
-- [ ] **Arrondis :** effectuer les calculs en nombres entiers, sans `float`.
-- [ ] **R7 — Noël/Nouvel An :** imposer 5 nuits minimum.
-- [ ] **R7 — Haute saison :** imposer 3 nuits minimum.
-- [ ] **R7 — Autres périodes :** imposer 1 nuit minimum.
-- [ ] Générer le détail du prix nuit par nuit.
+- [x] **R5 — Saisons :** identifier les saisons basse, moyenne et haute pour chaque nuit.
+- [x] **R6 — Week-end :** appliquer une majoration de 20 % les vendredis et samedis.
+- [x] **R6 — Prix :** calculer le prix de chaque nuit selon les coefficients saisonnier et week-end.
+- [x] **Arrondis :** effectuer les calculs en nombres entiers, sans `float`.
+- [x] **R7 — Noël/Nouvel An :** imposer 5 nuits minimum.
+- [x] **R7 — Haute saison :** imposer 3 nuits minimum.
+- [x] **R7 — Autres périodes :** imposer 1 nuit minimum.
+- [x] Générer le détail du prix nuit par nuit.
 
 ### 2.2 Remises et calcul final — Personne B
 
