@@ -2,7 +2,7 @@
 
 **Nom et prénom :** MANJATONIELA Finaritra Daniellah
 **Numéro étudiant :** ETU3896
-**Binôme avec :** 
+**Binôme avec :** RATSIMA Andriamalala Tsilavo (3905)
 
 ## Journal
 
