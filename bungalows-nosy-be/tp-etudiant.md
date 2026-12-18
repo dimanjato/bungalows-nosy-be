@@ -226,7 +226,7 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 | | Bungalow, séjour, client | Nuits | Sous-total | Remise | Net | Taxe | Acompte |
 |---|---|---|---|---|---|---|---|
 | A | Vanille, 4 → 7 février 2027, inconnu | 3 | 612 000 | aucune | 612 000 | 12 000 | 184 000 |
-| B | Vanille, 8 → 15 février 2027, inconnu | 7 | 1 332 000 | longue durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
+| B | Vanille, 8 → 15 février 2027, inconnu | 7 | 1 332 000 | longue durée  : 133 200 | 1 198 800 | 28 000 | 360 000 |
 | C | idem B, `faly@exemple.mg` (8 % possible) | 7 | 1 332 000 | longue durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
 | D | Vanille, 8 → 13 février 2027, `faly@exemple.mg`, 3 adultes + 1 enfant | 5 | 936 000 | fidélité 8 % : 74 880 | 861 120 | 30 000 | 259 000 |
 | D2 | Vanille, 8 → 13 février 2027, `rakoto@exemple.mg` | 5 | 936 000 | fidélité 5 % : 46 800 | 889 200 | 20 000 | 267 000 |

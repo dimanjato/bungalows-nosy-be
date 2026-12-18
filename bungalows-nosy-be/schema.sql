@@ -38,3 +38,27 @@ CREATE TABLE reservation (
     CHECK (depart > arrivee)
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
+
+CREATE TABLE saison (
+    id          INTEGER PRIMARY KEY,
+    libelle     TEXT    NOT NULL CHECK (libelle IN ('BASSE','MOYENNE','HAUTE')),
+    coefficient INTEGER NOT NULL CHECK (coefficient > 0),
+    dateDebut   TEXT    NOT NULL,
+    dateFin     TEXT    NOT NULL,
+    CHECK (dateFin >= dateDebut)
+);
+
+CREATE TABLE taxe (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    montant INTEGER NOT NULL CHECK (montant > 0),
+    "date"  TEXT    NOT NULL
+);
+CREATE INDEX idx_taxe_date ON taxe("date", id);
+
+CREATE TABLE acompte (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    taux        INTEGER NOT NULL CHECK (taux > 0 AND taux <= 100),
+    arrondi     INTEGER NOT NULL CHECK (arrondi > 0),
+    delai_jours INTEGER NOT NULL CHECK (delai_jours >= 0),
+    "date"      TEXT    NOT NULL
+);
