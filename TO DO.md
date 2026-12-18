@@ -24,12 +24,12 @@
 
 ### 1.2 Validation de la demande — Personne A
 
-- [ ] **R1 — Validation des dates :** vérifier le format `AAAA-MM-JJ` et l'existence réelle des dates.
-- [ ] **R1 — Date d'arrivée :** refuser les arrivées dans le passé.
-- [ ] **R1 — Date de départ :** vérifier que le départ est après l'arrivée.
-- [ ] **R3 — Capacité :** calculer les places occupées par les adultes et les enfants.
-- [ ] **R4 — Durée maximale :** limiter le séjour à 30 nuits.
-- [ ] **R4 — Adultes :** exiger au moins un adulte.
+- [x] **R1 — Validation des dates :** vérifier le format `AAAA-MM-JJ` et l'existence réelle des dates.
+- [x] **R1 — Date d'arrivée :** refuser les arrivées dans le passé.
+- [x] **R1 — Date de départ :** vérifier que le départ est après l'arrivée.
+- [x] **R3 — Capacité :** calculer les places occupées par les adultes et les enfants.
+- [x] **R4 — Durée maximale :** limiter le séjour à 30 nuits.
+- [x] **R4 — Adultes :** exiger au moins un adulte.
 
 ### 1.3 Disponibilité — Personne B
 

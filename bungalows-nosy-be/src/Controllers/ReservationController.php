@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows\Controllers;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Bungalows\Base;
 use Bungalows\Models\BungalowModel;
 use Bungalows\Models\ReservationModel;
@@ -50,5 +52,54 @@ final class ReservationController
             'adultes' => (int) $d->adultes,
             'enfants' => (int) $d->enfants,
         ];
+    }
+   public function devis(): void
+    {
+        $saisie = $this->demande();
+        $bungalow = $this->bungalows->parId($saisie['id_bungalow']); // adapte au nom exact dans BungalowModel
+
+        if ($bungalow === null) {
+            $this->page([
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => ['Bungalow introuvable.'],
+                ],
+            ]);
+            return;
+        }
+
+        $tz = new DateTimeZone(date_default_timezone_get() ?: 'Indian/Antananarivo');
+        $jourSimule = trim((string) (Flight::request()->data->jour ?? ''));
+        $jourStr = $jourSimule !== '' ? $jourSimule : (string) jourDuFormulaire();
+        $aujourdHui = DateTimeImmutable::createFromFormat('!Y-m-d', $jourStr, $tz) ?: null;
+
+        $erreurs = $this->reservations->validerDemande(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['adultes'],
+            $saisie['enfants'],
+            (int) $bungalow['capacite'],
+            $aujourdHui
+        );
+
+        if ($erreurs !== []) {
+            $this->page([
+                'jour' => $jourStr,
+                'saisie' => $saisie,
+                'resultat' => [
+                    'erreurs' => $erreurs,
+                ],
+            ]);
+            return;
+        }
+
+        $this->page([
+            'jour' => $jourStr,
+            'saisie' => $saisie,
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Demande valide au niveau 1.',
+            ],
+        ]);
     }
 }
