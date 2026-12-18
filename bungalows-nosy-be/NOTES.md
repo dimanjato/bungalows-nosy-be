@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Prénom NOM (A) et RATSIMA Andriamalala Tsilavo (B)
+**Groupe / classe :** Groupe B - S5
 
 ## Répartition du travail
 
