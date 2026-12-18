@@ -22,4 +22,14 @@ final class ReservationModel
             )
             ->fetchAll();
     }
+
+    public function confirmeesParBungalow(int $idBungalow): array
+    {
+        $requete = $this->db->prepare(
+            "SELECT * FROM reservation WHERE id_bungalow = :id_bungalow AND statut = 'CONFIRMEE' ORDER BY arrivee ASC"
+        );
+        $requete->execute(['id_bungalow' => $idBungalow]);
+
+        return $requete->fetchAll();
+    }
 }

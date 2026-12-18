@@ -33,10 +33,10 @@
 
 ### 1.3 Disponibilité — Personne B
 
-- [ ] **R2 — Chevauchement :** détecter les séjours partageant au moins une nuit.
+- [x] **R2 — Chevauchement :** détecter les séjours partageant au moins une nuit.
 - [ ] **R2 — Requête SQL :** vérifier les conflits avec une seule requête SQL et des paramètres liés.
-- [ ] **R2 — Statut :** prendre uniquement les réservations `CONFIRMEE`.
-- [ ] **R2 — Fermetures :** considérer les périodes de fermeture comme des réservations.
+- [x] **R2 — Statut :** prendre uniquement les réservations `CONFIRMEE`.
+- [x] **R2 — Fermetures :** considérer les périodes de fermeture comme des réservations.
 - [ ] **Disponibilité :** permettre d'ignorer une réservation précise.
 
 ### 1.4 Intégration et tests
