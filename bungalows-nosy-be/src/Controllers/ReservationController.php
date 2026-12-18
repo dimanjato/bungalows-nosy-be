@@ -5,8 +5,6 @@ namespace Bungalows\Controllers;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use DateTimeImmutable;
-use DateTimeZone;
 use Bungalows\Base;
 use Bungalows\Models\BungalowModel;
 use Bungalows\Models\FermetureModel;
@@ -59,8 +57,6 @@ final class ReservationController
         ];
     }
 
-    public function devis(): void
-
     private function estChevauchement(string $arrivee1, string $depart1, string $arriveeExistant2, string $departExistant2): bool
     {
         return $arrivee1 < $departExistant2 && $depart1 > $arriveeExistant2;
@@ -105,7 +101,8 @@ final class ReservationController
 
         return $nombre;
     }
-   public function devis(): void
+
+    public function devis(): void
     {
         $saisie = $this->demande();
         $bungalow = $this->bungalows->parId($saisie['id_bungalow']);
@@ -177,76 +174,49 @@ final class ReservationController
             ],
         ]);
     }
-}
 
-    public function devis(): void
+    public function annuler(): void
     {
-        $saisie = $this->demande();
-        $bungalow = $this->bungalows->parId($saisie['id_bungalow']);
-
-        if ($bungalow === null) {
-            $this->page([
-                'saisie' => $saisie,
-                'resultat' => [
-                    'erreurs' => ['Bungalow introuvable.'],
-                ],
-            ]);
-            return;
-        }
+        $d = Flight::request()->data;
+        $idReservation = (int) ($d->id_reservation ?? $d->id ?? 0);
 
         $tz = new DateTimeZone(date_default_timezone_get() ?: 'Indian/Antananarivo');
-        $jourSimule = trim((string) (Flight::request()->data->jour ?? ''));
-        $jourStr = $jourSimule !== '' ? $jourSimule : (string) jourDuFormulaire();
-        $aujourdHui = DateTimeImmutable::createFromFormat('!Y-m-d', $jourStr, $tz) ?: null;
+        $jourSimule = trim((string) ($d->jour ?? ''));
+        $dateAnnulation = $jourSimule !== '' ? $jourSimule : (string) jourDuFormulaire();
 
-        $erreurs = $this->reservations->validerDemande(
-            $saisie['arrivee'],
-            $saisie['depart'],
-            $saisie['adultes'],
-            $saisie['enfants'],
-            (int) $bungalow['capacite'],
-            $aujourdHui
-        );
+        $res = $this->reservations->annulerReservation($idReservation, $dateAnnulation, $tz);
 
-        if ($erreurs !== []) {
+        if (!$res['ok']) {
             $this->page([
-                'jour' => $jourStr,
-                'saisie' => $saisie,
+                'jour' => $dateAnnulation,
                 'resultat' => [
-                    'erreurs' => $erreurs,
+                    'erreurs' => $res['erreurs'],
                 ],
             ]);
             return;
         }
 
-        $tarif = $this->reservations->calculerTarificationBase(
-            (int) $bungalow['prix_base'],
-            $saisie['arrivee'],
-            $saisie['depart'],
-            $tz
-        );
-
-        if ($tarif['erreurs'] !== []) {
-            $this->page([
-                'jour' => $jourStr,
-                'saisie' => $saisie,
-                'resultat' => [
-                    'erreurs' => $tarif['erreurs'],
-                ],
-            ]);
-            return;
-        }
-
+        $donnees = $res['donnees'];
         $this->page([
-            'jour' => $jourStr,
-            'saisie' => $saisie,
+            'jour' => $dateAnnulation,
+            'message' => sprintf(
+                'Réservation #%d annulée (%d%% de pénalité). Remboursement : %s Ar | Reste dû : %s Ar.',
+                $donnees['id'],
+                $donnees['taux_penalite_pct'],
+                number_format((int) $donnees['remboursement'], 0, ',', ' '),
+                number_format((int) $donnees['reste_du'], 0, ',', ' ')
+            ),
             'resultat' => [
                 'lignes' => [
-                    ['Bungalow', $bungalow['nom']],
-                    ['Nombre de nuits', (string) $tarif['nuits']],
-                    ['Sous-total (avant remises)', number_format($tarif['sous_total'], 0, ',', ' ') . ' Ar'],
+                    ['Statut', (string) $donnees['statut']],
+                    ['Jours avant arrivée', (string) $donnees['jours_avant_arrivee']],
+                    ['Arrivée haute saison (R14)', $donnees['arrivee_haute_saison'] ? 'Oui (seuils x2)' : 'Non'],
+                    ['Taux de pénalité (R13)', $donnees['taux_penalite_pct'] . ' %'],
+                    ['Pénalité', number_format((int) $donnees['penalite'], 0, ',', ' ') . ' Ar'],
+                    ['Remboursement', number_format((int) $donnees['remboursement'], 0, ',', ' ') . ' Ar'],
+                    ['Reste dû', number_format((int) $donnees['reste_du'], 0, ',', ' ') . ' Ar'],
+                    ['Date d\'annulation', (string) $donnees['annulee_le']],
                 ],
-                'detail' => $tarif['detail'],
                 'reservable' => false,
             ],
         ]);
